@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="《英雄联盟》（League of Legends）中文介绍：符文之地世界观、召唤师峡谷玩法与五大位置、英雄职业定位、游戏模式与全球电竞赛事。">
+<meta name="theme-color" content="#070b12">
+<title>英雄联盟 · League of Legends | 海克斯风格中文导览</title>
+<style>
+  :root{
+    --bg:#060a11;
+    --bg-2:#0a1428;
+    --panel:#0d1626;
+    --panel-2:#111d31;
+    --gold:#c8aa6e;
+    --gold-soft:#9c834f;
+    --gold-light:#f0e6d2;
+    --teal:#0ac8b9;
+    --teal-dim:#0a8f88;
+    --text:#c7d1dd;
+    --text-dim:#8a97a8;
+    --line:rgba(200,170,110,.22);
+    --line-soft:rgba(200,170,110,.12);
+    --radius:14px;
+    --maxw:1180px;
+    --font-serif:"Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,"Times New Roman",serif;
+    --font-sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:78px}
+  body{
+    font-family:var(--font-sans);
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.85;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed;inset:0;z-index:-2;
+    background:
+      radial-gradient(1100px 620px at 78% -8%,rgba(12,58,80,.55),transparent 60%),
+      radial-gradient(820px 520px at 4% 8%,rgba(95,68,24,.28),transparent 62%),
+      linear-gradient(180deg,#070c14 0%,#060a11 45%,#05080e 100%);
+  }
+  body::after{
+    content:"";
+    position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+    background-image:
+      repeating-linear-gradient(60deg,rgba(200,170,110,.05) 0 1px,transparent 1px 46px),
+      repeating-linear-gradient(-60deg,rgba(200,170,110,.05) 0 1px,transparent 1px 46px);
+    mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 72%);
+    -webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 72%);
+  }
+  a{color:inherit;text-decoration:none}
+  img,svg{max-width:100%;display:block}
+  ::selection{background:rgba(200,170,110,.3);color:#fff}
+
+  /* ---------- 顶部导航 ---------- */
+  header.site-nav{
+    position:fixed;top:0;left:0;right:0;z-index:60;
+    background:rgba(6,10,17,.55);
+    backdrop-filter:blur(14px) saturate(140%);
+    -webkit-backdrop-filter:blur(14px) saturate(140%);
+    border-bottom:1px solid transparent;
+    transition:background .35s ease,border-color .35s ease,box-shadow .35s ease;
+  }
+  header.site-nav.scrolled{
+    background:rgba(6,10,17,.92);
+    border-bottom-color:var(--line-soft);
+    box-shadow:0 12px 34px rgba(0,0,0,.45);
+  }
+  .nav-inner{
+    max-width:var(--maxw);margin:0 auto;padding:0 22px;height:70px;
+    display:flex;align-items:center;gap:18px;
+  }
+  .brand{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+  .brand-mark{
+    width:36px;height:36px;flex:0 0 auto;position:relative;
+    display:grid;place-items:center;
+    color:#0b1220;font-family:var(--font-serif);font-weight:700;font-size:17px;
+    background:linear-gradient(150deg,var(--gold-light),var(--gold) 55%,#8a6f3d);
+    clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);
+  }
+  .brand-text{display:flex;flex-direction:column;line-height:1.15}
+  .brand-text b{font-family:var(--font-serif);font-size:17px;color:var(--gold-light);letter-spacing:.14em;font-weight:600}
+  .brand-text span{font-size:9.5px;letter-spacing:.34em;color:var(--text-dim);text-transform:uppercase}
+  .nav-links{display:flex;align-items:center;gap:4px;margin-left:auto}
+  .nav-links a{
+    padding:8px 13px;border-radius:8px;font-size:14.5px;color:var(--text-dim);
+    transition:color .2s ease,background .2s ease;position:relative;
+  }
+  .nav-links a:hover{color:var(--gold-light);background:rgba(200,170,110,.08)}
+  .nav-links a.active{color:var(--gold)}
+  .nav-links a.active::after{
+    content:"";position:absolute;left:13px;right:13px;bottom:2px;height:1px;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  }
+  .nav-toggle{
+    display:none;margin-left:auto;width:42px;height:38px;border:1px solid var(--line);
+    border-radius:9px;background:rgba(200,170,110,.06);cursor:pointer;
+    align-items:center;justify-content:center;gap:4px;flex-direction:column;
+  }
+  .nav-toggle span{display:block;width:18px;height:1.6px;background:var(--gold-light);transition:.28s ease}
+  .nav-toggle.open span:nth-child(1){transform:translateY(5.6px) rotate(45deg)}
+  .nav-toggle.open span:nth-child(2){opacity:0}
+  .nav-toggle.open span:nth-child(3){transform:translateY(-5.6px) rotate(-45deg)}
+  .mobile-menu{
+    display:none;border-top:1px solid var(--line-soft);background:rgba(6,10,17,.98);
+    padding:10px 18px 18px;
+  }
+  .mobile-menu.open{display:block}
+  .mobile-menu a{display:block;padding:12px 8px;font-size:15px;color:var(--text);border-bottom:1px solid rgba(200,170,110,.08)}
+  .mobile-menu a:last-child{border-bottom:none}
+  .mobile-menu a:hover{color:var(--gold)}
+
+  /* ---------- 通用容器与标题 ---------- */
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  section{position:relative;padding:92px 0}
+  .sec-head{max-width:760px;margin-bottom:46px}
+  .eyebrow{
+    display:flex;align-items:center;gap:12px;
+    font-size:11.5px;letter-spacing:.36em;text-transform:uppercase;
+    color:var(--gold-soft);margin-bottom:16px;font-weight:600;
+  }
+  .eyebrow::before{content:"";width:34px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+  h2.sec-title{
+    font-family:var(--font-serif);font-weight:600;
+    font-size:clamp(27px,4vw,40px);line-height:1.3;color:var(--gold-light);
+    letter-spacing:.03em;
+  }
+  h2.sec-title em{font-style:normal;color:var(--gold)}
+  .sec-sub{margin-top:14px;color:var(--text-dim);font-size:15.5px;max-width:640px}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;display:flex;align-items:center;position:relative;
+    padding:120px 0 90px;overflow:hidden;
+  }
+  .hero-glow{
+    position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);
+    width:min(1050px,120vw);height:min(1050px,120vw);pointer-events:none;
+    background:radial-gradient(circle,rgba(10,200,185,.14),rgba(200,170,110,.07) 38%,transparent 66%);
+    filter:blur(6px);animation:pulse 9s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:.75;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
+  .hero-ring{
+    position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);
+    width:min(620px,86vw);height:min(620px,86vw);border-radius:50%;
+    border:1px solid rgba(200,170,110,.16);pointer-events:none;
+  }
+  .hero-ring::before,.hero-ring::after{
+    content:"";position:absolute;inset:44px;border-radius:50%;
+    border:1px dashed rgba(200,170,110,.12);
+  }
+  .hero-ring::after{inset:96px;border-style:solid;border-color:rgba(10,200,185,.14)}
+  .hero-inner{position:relative;z-index:2;text-align:center;max-width:940px;margin:0 auto;padding:0 22px}
+  .hero-tag{
+    display:inline-flex;align-items:center;gap:10px;
+    border:1px solid var(--line);border-radius:100px;
+    padding:7px 18px;font-size:11.5px;letter-spacing:.28em;color:var(--gold);
+    background:rgba(200,170,110,.05);text-transform:uppercase;margin-bottom:30px;
+  }
+  .hero-tag i{width:5px;height:5px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal);display:inline-block}
+  h1.hero-title{
+    font-family:var(--font-serif);font-weight:700;
+    font-size:clamp(44px,9vw,96px);line-height:1.06;letter-spacing:.06em;
+    background:linear-gradient(175deg,#fffaf0 0%,var(--gold-light) 34%,var(--gold) 74%,#8a6f3d 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 0 70px rgba(200,170,110,.18);
+  }
+  .hero-en{
+    margin-top:14px;font-size:clamp(11px,2.6vw,15px);letter-spacing:.52em;
+    text-transform:uppercase;color:var(--text-dim);padding-left:.52em;
+  }
+  .hero-line{
+    width:180px;height:1px;margin:30px auto 26px;position:relative;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  }
+  .hero-line::after{
+    content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;
+    transform:translate(-50%,-50%) rotate(45deg);
+    background:var(--gold);box-shadow:0 0 14px rgba(200,170,110,.9);
+  }
+  .hero-desc{
+    font-size:clamp(15px,2.2vw,17.5px);color:#b9c5d3;max-width:660px;margin:0 auto;
+  }
+  .hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;padding:13px 30px;border-radius:9px;
+    font-size:14.5px;letter-spacing:.1em;transition:.28s ease;cursor:pointer;border:1px solid transparent;
+  }
+  .btn-primary{
+    background:linear-gradient(140deg,var(--gold-light),var(--gold) 62%,#a88b52);
+    color:#0b1220;font-weight:600;box-shadow:0 10px 30px rgba(200,170,110,.22);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(200,170,110,.32)}
+  .btn-ghost{border-color:var(--line);color:var(--gold-light);background:rgba(200,170,110,.04)}
+  .btn-ghost:hover{border-color:var(--gold);background:rgba(200,170,110,.1);transform:translateY(-2px)}
+  .hero-stats{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:64px auto 0;
+    max-width:760px;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);
+  }
+  .hero-stat{padding:22px 8px;text-align:center;border-right:1px solid var(--line-soft)}
+  .hero-stat:last-child{border-right:none}
+  .hero-stat b{
+    display:block;font-family:var(--font-serif);font-size:clamp(22px,3.4vw,30px);
+    color:var(--gold-light);font-weight:600;letter-spacing:.02em;
+  }
+  .hero-stat span{font-size:11.5px;letter-spacing:.2em;color:var(--text-dim)}
+  .scroll-hint{
+    position:absolute;bottom:26px;left:50%;transform:translateX(-50%);
+    font-size:10.5px;letter-spacing:.32em;color:var(--text-dim);text-transform:uppercase;
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+  }
+  .scroll-hint i{width:1px;height:34px;background:linear-gradient(180deg,var(--gold),transparent);display:block;animation:drop 2.4s ease-in-out infinite}
+  @keyframes drop{0%{opacity:0;transform:scaleY(.3);transform-origin:top}45%{opacity:1}100%{opacity:0;transform:scaleY(1);transform-origin:top}}
+
+  /* ---------- 简介 ---------- */
+  .intro-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:start}
+  .intro-lead{
+    font-family:var(--font-serif);font-size:clamp(19px,2.4vw,23px);line-height:1.75;
+    color:var(--gold-light);margin-bottom:22px;
+  }
+  .intro-lead strong{color:var(--teal);font-weight:600}
+  .intro-body p{margin-bottom:18px;color:#b6c2d0;font-size:15.8px}
+  .fact-table{border:1px solid var(--line-soft);border-radius:var(--radius);overflow:hidden;background:linear-gradient(160deg,rgba(17,29,49,.75),rgba(9,15,25,.75))}
+  .fact-row{display:flex;justify-content:space-between;gap:18px;padding:15px 20px;border-bottom:1px solid var(--line-soft);font-size:14.5px}
+  .fact-row:last-child{border-bottom:none}
+  .fact-row dt{color:var(--text-dim);letter-spacing:.06em;flex:0 0 auto}
+  .fact-row dd{color:var(--gold-light);text-align:right}
+  .fact-head{
+    padding:14px 20px;font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--gold);background:rgba(200,170,110,.07);border-bottom:1px solid var(--line-soft);
+  }
+  .lore-note{
+    margin-top:26px;padding:18px 20px;border-left:2px solid var(--teal);
+    background:linear-gradient(90deg,rgba(10,200,185,.07),transparent);
+    font-size:14.5px;color:#a9b7c6;border-radius:0 10px 10px 0;
+  }
+
+  /* ---------- 世界观地区 ---------- */
+  .region-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-top:46px}
+  .region{
+    position:relative;padding:20px 18px;border:1px solid var(--line-soft);border-radius:12px;
+    background:linear-gradient(165deg,rgba(17,29,49,.6),rgba(8,13,22,.6));
+    transition:.3s ease;overflow:hidden;
+  }
+  .region::after{
+    content:"";position:absolute;right:-30px;top:-30px;width:80px;height:80px;
+    border:1px solid rgba(200,170,110,.16);border-radius:50%;transition:.4s ease;
+  }
+  .region:hover{border-color:var(--line);transform:translateY(-3px);background:linear-gradient(165deg,rgba(23,38,63,.8),rgba(10,16,26,.8))}
+  .region:hover::after{border-color:rgba(200,170,110,.4);transform:scale(1.15)}
+  .region b{display:block;font-family:var(--font-serif);font-size:17px;color:var(--gold-light);margin-bottom:2px;letter-spacing:.04em}
+  .region em{display:block;font-style:normal;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:9px}
+  .region p{font-size:13px;line-height:1.7;color:var(--text-dim)}
+
+  /* ---------- 召唤师峡谷 ---------- */
+  .map-panel{
+    display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;
+    border:1px solid var(--line-soft);border-radius:18px;padding:34px;
+    background:
+      radial-gradient(700px 320px at 20% 0%,rgba(10,200,185,.07),transparent 70%),
+      linear-gradient(160deg,rgba(17,29,49,.55),rgba(8,13,22,.7));
+    margin-bottom:52px;
+  }
+  .map-art{position:relative;aspect-ratio:1/1;max-width:430px;margin:0 auto;width:100%}
+  .map-art svg{width:100%;height:100%}
+  .map-caption{font-size:12px;color:var(--text-dim);text-align:center;margin-top:12px;letter-spacing:.08em}
+  .map-text h3{font-family:var(--font-serif);font-size:clamp(21px,2.6vw,26px);color:var(--gold-light);margin-bottom:16px;letter-spacing:.03em}
+  .map-text p{font-size:15.4px;color:#b6c2d0;margin-bottom:14px}
+  .map-points{display:grid;gap:10px;margin-top:20px}
+  .map-point{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:#aebbcb}
+  .map-point i{
+    flex:0 0 auto;width:18px;height:18px;margin-top:4px;border:1px solid var(--gold-soft);
+    transform:rotate(45deg);display:grid;place-items:center;
+  }
+  .map-point i::before{content:"";width:5px;height:5px;background:var(--teal);border-radius:50%}
+
+  h3.block-title{
+    font-family:var(--font-serif);font-size:22px;color:var(--gold-light);
+    letter-spacing:.05em;margin:0 0 6px;
+  }
+  .block-sub{font-size:14px;color:var(--text-dim);margin-bottom:24px}
+
+  .role-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:56px}
+  .role{
+    position:relative;padding:24px 18px 22px;border:1px solid var(--line-soft);border-radius:12px;
+    background:linear-gradient(170deg,rgba(17,29,49,.7),rgba(8,13,22,.66));
+    transition:.32s ease;overflow:hidden;
+  }
+  .role::before{
+    content:"";position:absolute;left:0;top:0;height:2px;width:0;
+    background:linear-gradient(90deg,var(--gold),var(--teal));transition:width .4s ease;
+  }
+  .role:hover{transform:translateY(-4px);border-color:var(--line);box-shadow:0 18px 40px rgba(0,0,0,.4)}
+  .role:hover::before{width:100%}
+  .role .num{font-family:var(--font-serif);font-size:12px;letter-spacing:.2em;color:var(--gold-soft);display:block;margin-bottom:12px}
+  .role b{display:block;font-family:var(--font-serif);font-size:19px;color:var(--gold-light);letter-spacing:.06em}
+  .role em{display:block;font-style:normal;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--teal-dim);margin:4px 0 12px}
+  .role p{font-size:13.2px;line-height:1.72;color:var(--text-dim)}
+  .role .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .role .tags span{font-size:10.5px;padding:3px 8px;border:1px solid rgba(200,170,110,.2);border-radius:4px;color:var(--gold-soft)}
+
+  .obj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+  .obj{
+    display:flex;gap:15px;align-items:flex-start;padding:18px;
+    border:1px solid var(--line-soft);border-radius:12px;
+    background:linear-gradient(160deg,rgba(17,29,49,.5),rgba(8,13,22,.55));
+    transition:.28s ease;
+  }
+  .obj:hover{border-color:var(--line);background:linear-gradient(160deg,rgba(23,38,63,.72),rgba(10,16,26,.7))}
+  .obj-icon{
+    flex:0 0 auto;width:40px;height:44px;display:grid;place-items:center;
+    font-family:var(--font-serif);font-size:16px;color:#0b1220;font-weight:700;
+    background:linear-gradient(150deg,var(--gold-light),var(--gold) 60%,#8f7440);
+    clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+  }
+  .obj h4{font-size:15.5px;color:var(--gold-light);font-family:var(--font-serif);letter-spacing:.04em;margin-bottom:3px}
+  .obj p{font-size:13px;line-height:1.7;color:var(--text-dim)}
+
+  /* ---------- 英雄 ---------- */
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
+  .tab{
+    padding:9px 20px;border-radius:8px;border:1px solid var(--line-soft);
+    background:rgba(200,170,110,.03);color:var(--text-dim);font-size:13.8px;
+    cursor:pointer;transition:.25s ease;letter-spacing:.08em;font-family:inherit;
+  }
+  .tab:hover{color:var(--gold-light);border-color:var(--line)}
+  .tab.active{
+    color:#0b1220;border-color:transparent;font-weight:600;
+    background:linear-gradient(140deg,var(--gold-light),var(--gold) 70%,#a88b52);
+    box-shadow:0 8px 22px rgba(200,170,110,.2);
+  }
+  .tab-count{font-size:11px;opacity:.66;margin-left:6px;letter-spacing:0}
+  .champ-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:14px}
+  .champ{
+    position:relative;display:flex;gap:14px;padding:18px;border-radius:12px;
+    border:1px solid var(--line-soft);
+    background:linear-gradient(160deg,rgba(17,29,49,.62),rgba(8,13,22,.62));
+    transition:transform .3s ease,border-color .3s ease,background .3s ease,box-shadow .3s ease;
+    animation:cardIn .38s ease both;
+  }
+  @keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .champ:hover{transform:translateY(-3px);border-color:var(--line);background:linear-gradient(160deg,rgba(24,40,66,.8),rgba(10,16,26,.75));box-shadow:0 16px 34px rgba(0,0,0,.36)}
+  .champ-badge{
+    flex:0 0 auto;width:50px;height:56px;display:grid;place-items:center;
+    font-family:var(--font-serif);font-size:21px;font-weight:700;color:var(--gold-light);
+    background:linear-gradient(150deg,rgba(200,170,110,.22),rgba(10,200,185,.08));
+    clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+  }
+  .champ-meta{min-width:0}
+  .champ-meta b{display:block;font-family:var(--font-serif);font-size:17px;color:var(--gold-light);letter-spacing:.05em;line-height:1.3}
+  .champ-meta em{display:block;font-style:normal;font-size:11px;color:var(--text-dim);letter-spacing:.06em;margin-bottom:7px}
+  .champ-meta p{font-size:12.6px;line-height:1.65;color:#9dabbb}
+  .diff{display:flex;align-items:center;gap:3px;margin-top:9px}
+  .diff span{width:12px;height:3px;border-radius:2px;background:rgba(200,170,110,.18)}
+  .diff span.on{background:var(--gold)}
+  .diff small{font-size:10px;color:var(--text-dim);letter-spacing:.1em;margin-left:6px}
+  .class-note{
+    margin-top:30px;padding:22px 24px;border:1px solid var(--line-soft);border-radius:12px;
+    background:linear-gradient(120deg,rgba(10,200,185,.06),rgba(200,170,110,.05));
+    font-size:14px;color:#a9b7c6;
+  }
+  .class-note b{color:var(--gold-light);font-family:var(--font-serif)}
+
+  /* ---------- 模式 ---------- */
+  .mode-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+  .mode{
+    position:relative;padding:26px 24px;border-radius:14px;border:1px solid var(--line-soft);
+    background:linear-gradient(165deg,rgba(17,29,49,.7),rgba(8,13,22,.66));
+    transition:.32s ease;overflow:hidden;
+  }
+  .mode:hover{border-color:var(--line);transform:translateY(-4px);box-shadow:0 20px 44px rgba(0,0,0,.4)}
+  .mode .ring{
+    position:absolute;right:-38px;bottom:-38px;width:120px;height:120px;border-radius:50%;
+    border:1px solid rgba(200,170,110,.14);transition:.45s ease;
+  }
+  .mode:hover .ring{border-color:rgba(10,200,185,.28);transform:scale(1.1)}
+  .mode .kind{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--teal-dim);margin-bottom:8px}
+  .mode h4{font-family:var(--font-serif);font-size:20px;color:var(--gold-light);letter-spacing:.05em;margin-bottom:4px}
+  .mode .en{font-size:11px;letter-spacing:.16em;color:var(--text-dim);text-transform:uppercase;margin-bottom:12px}
+  .mode p{font-size:14px;line-height:1.75;color:#a4b1c1}
+
+  /* ---------- 电竞 ---------- */
+  .esport-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:46px}
+  .event{
+    padding:24px;border:1px solid var(--line-soft);border-radius:14px;
+    background:linear-gradient(160deg,rgba(17,29,49,.72),rgba(8,13,22,.68));transition:.3s ease;
+  }
+  .event:hover{border-color:var(--line);transform:translateY(-3px)}
+  .event .badge{font-size:10.5px;letter-spacing:.24em;color:var(--gold);text-transform:uppercase;margin-bottom:10px}
+  .event h4{font-family:var(--font-serif);font-size:20px;color:var(--gold-light);margin-bottom:12px;letter-spacing:.04em}
+  .event p{font-size:13.8px;line-height:1.78;color:#a4b1c1}
+  .leagues{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 46px}
+  .league{
+    display:flex;align-items:center;gap:10px;padding:9px 16px;border-radius:100px;
+    border:1px solid var(--line-soft);background:rgba(200,170,110,.04);font-size:13px;color:#b7c3d1;
+  }
+  .league b{color:var(--gold-light);font-family:var(--font-serif);letter-spacing:.08em}
+  .timeline{position:relative;padding-left:26px}
+  .timeline::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:1px;background:linear-gradient(180deg,var(--gold),rgba(200,170,110,.08))}
+  .tl-item{position:relative;padding:0 0 16px}
+  .tl-item::before{
+    content:"";position:absolute;left:-24px;top:9px;width:7px;height:7px;background:var(--gold);
+    transform:rotate(45deg);box-shadow:0 0 0 4px rgba(200,170,110,.08);
+  }
+  .tl-item .yr{font-family:var(--font-serif);color:var(--gold);font-size:14px;letter-spacing:.12em;margin-right:10px}
+  .tl-item .tm{color:var(--gold-light);font-size:14.5px}
+  .tl-item .dt{color:var(--text-dim);font-size:12.5px;margin-left:8px}
+  .tl-item.final::before{background:var(--teal);box-shadow:0 0 0 4px rgba(10,200,185,.12)}
+  .tl-note{margin-top:14px;font-size:12.5px;color:var(--text-dim)}
+
+  /* ---------- 上手 ---------- */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:44px}
+  .step{padding:24px;border:1px solid var(--line-soft);border-radius:14px;background:linear-gradient(160deg,rgba(17,29,49,.6),rgba(8,13,22,.6));transition:.3s ease}
+  .step:hover{border-color:var(--line);transform:translateY(-3px)}
+  .step .n{
+    width:34px;height:34px;display:grid;place-items:center;border-radius:50%;
+    border:1px solid var(--gold-soft);color:var(--gold);font-family:var(--font-serif);font-size:14px;margin-bottom:14px;
+  }
+  .step h4{font-family:var(--font-serif);font-size:17px;color:var(--gold-light);margin-bottom:7px;letter-spacing:.04em}
+  .step p{font-size:13.6px;line-height:1.75;color:var(--text-dim)}
+  .tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+  .tip{display:flex;gap:12px;padding:16px 18px;border-radius:10px;background:rgba(200,170,110,.04);border-left:2px solid var(--gold-soft);font-size:13.6px;color:#a9b7c6}
+  .tip b{color:var(--gold-light);font-family:var(--font-serif);white-space:nowrap}
+
+  /* ---------- 页脚 ---------- */
+  footer{
+    border-top:1px solid var(--line-soft);padding:46px 0 38px;margin-top:20px;
+    background:linear-gradient(180deg,transparent,rgba(10,20,40,.5));
+  }
+  .foot-inner{display:flex;justify-content:space-between;align-items:flex-start;gap:26px;flex-wrap:wrap}
+  .foot-brand b{font-family:var(--font-serif);color:var(--gold-light);font-size:17px;letter-spacing:.14em;display:block;margin-bottom:6px}
+  .foot-brand p{font-size:12.5px;color:var(--text-dim);max-width:420px;line-height:1.7}
+  .foot-links{display:flex;gap:22px;flex-wrap:wrap}
+  .foot-links a{font-size:13px;color:var(--text-dim);transition:color .2s}
+  .foot-links a:hover{color:var(--gold)}
+  .copyright{margin-top:26px;padding-top:20px;border-top:1px solid rgba(200,170,110,.08);font-size:11.5px;color:#63707f;letter-spacing:.04em;line-height:1.8}
+
+  /* ---------- 回到顶部 ---------- */
+  .to-top{
+    position:fixed;right:22px;bottom:22px;width:44px;height:44px;z-index:50;
+    display:grid;place-items:center;border-radius:50%;cursor:pointer;
+    border:1px solid var(--line);background:rgba(9,15,25,.9);color:var(--gold);
+    backdrop-filter:blur(8px);opacity:0;visibility:hidden;transform:translateY(10px);
+    transition:.3s ease;
+  }
+  .to-top.show{opacity:1;visibility:visible;transform:none}
+  .to-top:hover{border-color:var(--gold);background:rgba(200,170,110,.14)}
+
+  /* ---------- 滚动入场 ---------- */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.22,.7,.3,1),transform .8s cubic-bezier(.22,.7,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- 响应式 ---------- */
+  @media (max-width:1080px){
+    .role-grid{grid-template-columns:repeat(3,1fr)}
+    .intro-grid{grid-template-columns:1fr;gap:34px}
+  }
+  @media (max-width:880px){
+    .nav-links{display:none}
+    .nav-toggle{display:flex}
+    section{padding:74px 0}
+    .map-panel{grid-template-columns:1fr;padding:24px;gap:26px}
+    .map-art{max-width:320px}
+    .hero-stats{grid-template-columns:repeat(2,1fr)}
+    .hero-stat:nth-child(2){border-right:none}
+    .hero-stat:nth-child(1),.hero-stat:nth-child(2){border-bottom:1px solid var(--line-soft)}
+    .role-grid{grid-template-columns:repeat(2,1fr)}
+    .scroll-hint{display:none}
+  }
+  @media (max-width:560px){
+    body{font-size:15px}
+    .hero{padding:110px 0 70px;min-height:auto}
+    .hero-tag{font-size:10px;letter-spacing:.2em;padding:6px 14px}
+    h1.hero-title{font-size:clamp(38px,11vw,56px)}
+    .hero-en{letter-spacing:.34em;font-size:10px}
+    .hero-actions .btn{width:100%;justify-content:center}
+    section{padding:62px 0}
+    .role-grid{grid-template-columns:1fr}
+    .champ-grid{grid-template-columns:1fr}
+    .obj-grid{grid-template-columns:1fr}
+    .region-grid{grid-template-columns:1fr 1fr}
+    .tab{padding:8px 15px;font-size:12.8px}
+    .map-panel{padding:20px}
+    .class-note,.lore-note{font-size:13.2px}
+    .foot-inner{flex-direction:column}
+  }
+  @media (max-width:380px){
+    .region-grid{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-nav" id="siteNav">
+  <div class="nav-inner">
+    <a href="#top" class="brand" aria-label="返回顶部">
+      <span class="brand-mark">L</span>
+      <span class="brand-text"><b>英雄联盟</b><span>League of Legends</span></span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#about">简介</a>
+      <a href="#rift">召唤师峡谷</a>
+      <a href="#champions">英雄</a>
+      <a href="#modes">游戏模式</a>
+      <a href="#esports">电竞赛事</a>
+      <a href="#start">新手入门</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="打开导航菜单" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about">简介</a>
+    <a href="#rift">召唤师峡谷</a>
+    <a href="#champions">英雄</a>
+    <a href="#modes">游戏模式</a>
+    <a href="#esports">电竞赛事</a>
+    <a href="#start">新手入门</a>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-ring" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="hero-tag"><i></i>Riot Games · 5V5 MOBA · 2009 年至今</div>
+    <h1 class="hero-title">英雄联盟</h1>
+    <div class="hero-en">League of Legends</div>
+    <div class="hero-line"></div>
+    <p class="hero-desc">两支五人战队、一条召唤师峡谷、一百七十余位英雄。这里是符文之地，也是全球最受欢迎的竞技游戏之一——一份写给新召唤师的中文导览。</p>
+    <div class="hero-actions">
+      <a href="#rift" class="btn btn-primary">进入召唤师峡谷</a>
+      <a href="#champions" class="btn btn-ghost">浏览英雄职业</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><b>2009</b><span>正式上线</span></div>
+      <div class="hero-stat"><b>173</b><span>可选英雄</span></div>
+      <div class="hero-stat"><b>5V5</b><span>经典对战</span></div>
+      <div class="hero-stat"><b>13</b><span>符文之地地区</span></div>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"><i></i>向下探索</div>
+</section>
+
+<!-- ================= 简介 ================= -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Chapter 01 · 关于游戏</div>
+      <h2 class="sec-title">一款游戏，<em>一个世界</em></h2>
+      <p class="sec-sub">《英雄联盟》不只是一张地图上的推塔对局，它还有一整套横跨大陆与千年的世界观、一个由玩家共同书写的电子竞技史。</p>
+    </div>
+
+    <div class="intro-grid">
+      <div class="reveal">
+        <p class="intro-lead">《英雄联盟》（League of Legends，简称 <strong>LoL</strong>）是由美国 <strong>Riot Games</strong> 开发并运营的多人在线战术竞技游戏（MOBA）。</p>
+        <div class="intro-body">
+          <p>游戏于 2009 年 10 月正式上线，采用<b>免费游玩</b>模式：下载客户端即可进入，英雄可通过游戏内货币逐步解锁，外观皮肤等装饰内容则是可选的付费项目。这种「只卖外观、不卖数值」的设计，让每一位玩家在竞技场上的起点完全相同。</p>
+          <p>一局经典对局是 <b>5 对 5</b>：两支队伍各自从一个基地出发，沿着三条兵线推进，通过击杀小兵、野怪与对手积累金钱和经验，购置装备强化英雄，最终摧毁对方的主堡（水晶枢纽）取胜。单局时长通常在 25 到 40 分钟之间。</p>
+          <p>它的世界观名为<b>符文之地（Runeterra）</b>——一片被魔法、战争与古老秘密塑造的大陆。德玛西亚的骑士秩序、诺克萨斯的扩张野心、艾欧尼亚的灵性平衡、祖安与皮尔特沃夫的阶级对照……每位英雄都是这个世界里的一段故事。围绕它，Riot 还推出了动画《双城之战》、音乐、漫画与小说等衍生作品。</p>
+        </div>
+        <div class="lore-note">如今的英雄联盟已是一整套生态：游戏本体、云顶之弈、手游《Wild Rift》、卡牌《符文之地传说》，以及覆盖全球的赛事体系。</div>
+      </div>
+
+      <div class="reveal">
+        <dl class="fact-table">
+          <div class="fact-head">档案 · At a Glance</div>
+          <div class="fact-row"><dt>中文名</dt><dd>英雄联盟</dd></div>
+          <div class="fact-row"><dt>英文名</dt><dd>League of Legends</dd></div>
+          <div class="fact-row"><dt>开发商</dt><dd>Riot Games（美国）</dd></div>
+          <div class="fact-row"><dt>首次上线</dt><dd>2009 年 10 月 27 日</dd></div>
+          <div class="fact-row"><dt>游戏类型</dt><dd>MOBA / 多人在线战术竞技</dd></div>
+          <div class="fact-row"><dt>对局规模</dt><dd>5v5（经典模式）</dd></div>
+          <div class="fact-row"><dt>收费模式</dt><dd>免费游玩 + 外观付费</dd></div>
+          <div class="fact-row"><dt>支持平台</dt><dd>Windows / macOS</dd></div>
+          <div class="fact-row"><dt>世界观</dt><dd>符文之地 Runeterra</dd></div>
+          <div class="fact-row"><dt>英雄数量</dt><dd>173 位（2026 年 6 月）</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:56px">
+      <h3 class="block-title">符文之地的十三片土地</h3>
+      <p class="block-sub">每个地区都有独特的政治、魔法与信仰，英雄们的立场由此分化。</p>
+      <div class="region-grid">
+        <div class="region"><b>德玛西亚</b><em>Demacia</em><p>以骑士精神与禁魔传统立国，白色城墙下藏着对魔法者的恐惧。</p></div>
+        <div class="region"><b>诺克萨斯</b><em>Noxus</em><p>崇尚力量的军事帝国，出身不重要，实力决定一切。</p></div>
+        <div class="region"><b>艾欧尼亚</b><em>Ionia</em><p>与自然灵性共存的东方群岛，宁静而脆弱，曾被战火撕裂。</p></div>
+        <div class="region"><b>皮尔特沃夫</b><em>Piltover</em><p>海克斯科技之城，进步之城，财富与发明在上层流动。</p></div>
+        <div class="region"><b>祖安</b><em>Zaun</em><p>皮城之下的工业深渊，炼金、污染与不被承认的天才。</p></div>
+        <div class="region"><b>比尔吉沃特</b><em>Bilgewater</em><p>海盗与赏金猎人的港口，刀锋与潮汐同样危险。</p></div>
+        <div class="region"><b>恕瑞玛</b><em>Shurima</em><p>被黄沙掩埋的古老帝国，飞升者与失落的荣光。</p></div>
+        <div class="region"><b>弗雷尔卓德</b><em>Freljord</em><p>冰原上的部族之地，严酷寒冬塑造了坚韧与战争。</p></div>
+        <div class="region"><b>巨神峰</b><em>Targon</em><p>通往星辰的圣山，巨神与星灵的试炼之地。</p></div>
+        <div class="region"><b>暗影岛</b><em>Shadow Isles</em><p>被破败诅咒的群岛，亡者不肯安息。</p></div>
+        <div class="region"><b>班德尔城</b><em>Bandle City</em><p>约德尔人的秘境，顽皮、魔法与不可思议的入口。</p></div>
+        <div class="region"><b>以绪塔尔</b><em>Ixtal</em><p>隐于丛林的元素魔法文明，自我封闭、拒绝外界。</p></div>
+        <div class="region"><b>虚空之地</b><em>The Void</em><p>现实之外的吞噬之地，以「适应」为目的的恐怖造物。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 召唤师峡谷 ================= -->
+<section id="rift">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Chapter 02 · 核心玩法</div>
+      <h2 class="sec-title">召唤师峡谷：<em>三条兵线，一场博弈</em></h2>
+      <p class="sec-sub">这是最经典的战场。地图对称，资源有限，五名队友必须在分工中争夺每一分优势。</p>
+    </div>
+
+    <div class="map-panel reveal">
+      <div>
+        <div class="map-art">
+          <svg viewBox="0 0 400 400" role="img" aria-label="召唤师峡谷示意图">
+            <defs>
+              <linearGradient id="laneG" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#c8aa6e" stop-opacity=".85"/>
+                <stop offset="100%" stop-color="#0ac8b9" stop-opacity=".75"/>
+              </linearGradient>
+              <radialGradient id="baseBlue">
+                <stop offset="0%" stop-color="#0ac8b9" stop-opacity=".5"/>
+                <stop offset="100%" stop-color="#0ac8b9" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="baseRed">
+                <stop offset="0%" stop-color="#c8aa6e" stop-opacity=".5"/>
+                <stop offset="100%" stop-color="#c8aa6e" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect x="14" y="14" width="372" height="372" rx="18" fill="none" stroke="rgba(200,170,110,.28)" stroke-width="1.2"/>
+            <rect x="26" y="26" width="348" height="348" rx="14" fill="none" stroke="rgba(200,170,110,.1)" stroke-width="1" stroke-dasharray="3 6"/>
+            <!-- 河道 -->
+            <path d="M30 370 C120 300 280 100 370 30" stroke="rgba(10,140,160,.28)" stroke-width="26" fill="none" stroke-linecap="round"/>
+            <path d="M30 370 C120 300 280 100 370 30" stroke="rgba(10,200,185,.18)" stroke-width="2" fill="none"/>
+            <!-- 三线 -->
+            <path d="M60 340 L60 60" stroke="url(#laneG)" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <path d="M60 340 L340 340" stroke="url(#laneG)" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <path d="M60 340 L340 60" stroke="url(#laneG)" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="1 0"/>
+            <path d="M340 60 L340 340" stroke="url(#laneG)" stroke-width="7" fill="none" stroke-linecap="round" opacity=".0"/>
+            <!-- 两座基地 -->
+            <circle cx="62" cy="338" r="34" fill="url(#baseBlue)"/>
+            <circle cx="62" cy="338" r="13" fill="none" stroke="#0ac8b9" stroke-width="2"/>
+            <circle cx="62" cy="338" r="4" fill="#0ac8b9"/>
+            <circle cx="338" cy="62" r="34" fill="url(#baseRed)"/>
+            <circle cx="338" cy="62" r="13" fill="none" stroke="#c8aa6e" stroke-width="2"/>
+            <circle cx="338" cy="62" r="4" fill="#c8aa6e"/>
+            <!-- 防御塔 -->
+            <g fill="#c8aa6e" opacity=".9">
+              <rect x="54" y="250" width="8" height="8" transform="rotate(45 58 254)"/>
+              <rect x="150" y="334" width="8" height="8" transform="rotate(45 154 338)"/>
+              <rect x="110" y="282" width="8" height="8" transform="rotate(45 114 286)" fill="#0ac8b9"/>
+            </g>
+            <g fill="#c8aa6e" opacity=".9">
+              <rect x="254" y="54" width="8" height="8" transform="rotate(45 258 58)"/>
+              <rect x="334" y="150" width="8" height="8" transform="rotate(45 338 154)"/>
+              <rect x="282" y="110" width="8" height="8" transform="rotate(45 286 114)"/>
+            </g>
+            <!-- 大龙 / 小龙 -->
+            <ellipse cx="205" cy="176" rx="15" ry="10" fill="rgba(200,170,110,.22)" stroke="#c8aa6e" stroke-width="1.2"/>
+            <text x="205" y="180" text-anchor="middle" font-size="9" fill="#f0e6d2" font-family="serif">BARON</text>
+            <ellipse cx="176" cy="205" rx="13" ry="9" fill="rgba(10,200,185,.18)" stroke="#0ac8b9" stroke-width="1.2"/>
+            <text x="176" y="209" text-anchor="middle" font-size="8" fill="#9fe6e0" font-family="serif">DRAGON</text>
+            <!-- 文字标注 -->
+            <text x="42" y="205" font-size="10" fill="#c8aa6e" font-family="serif" transform="rotate(-90 42 205)">上路 TOP</text>
+            <text x="200" y="368" font-size="10" fill="#c8aa6e" font-family="serif" text-anchor="middle">下路 BOT</text>
+            <text x="200" y="30" font-size="10" fill="#0ac8b9" font-family="serif" text-anchor="middle">中路 MID</text>
+            <text x="196" y="278" font-size="10" fill="#8a97a8" font-family="sans-serif" text-anchor="middle">野区 JUNGLE</text>
+            <text x="196" y="296" font-size="8" fill="#63707f" font-family="sans-serif" text-anchor="middle">河道 / 视野争夺</text>
+          </svg>
+        </div>
+        <div class="map-caption">示意图：三条兵线、两片野区与中央河道</div>
+      </div>
+      <div class="map-text">
+        <h3>对称的战场，不对称的分工</h3>
+        <p>地图由左上与右下两座基地构成，之间是<b>上、中、下三条兵线</b>，以及被兵线围出来的两片野区。中央的河道把小地图斜切成两半，也是双方视野与资源争夺的主战场。</p>
+        <p>每隔约 30 秒，双方基地会各派出一波小兵沿兵线前进。小兵是经验与金钱的主要来源，击杀敌方小兵（补刀）是每位线上玩家的基本功。</p>
+        <div class="map-points">
+          <div class="map-point"><i></i><span><b>视野</b>：控制守卫（眼位）决定你能看见什么，也决定对手能不能偷袭。</span></div>
+          <div class="map-point"><i></i><span><b>节奏</b>：前期发育 → 中期围绕龙与先锋开团 → 后期推进高地。</span></div>
+          <div class="map-point"><i></i><span><b>装备</b>：金钱转化为装备，装备转化为战斗力，越早成型越强。</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <h3 class="block-title">五个位置，五种职责</h3>
+      <p class="block-sub">标准阵容由五个位置组成，各自承担不同的资源与任务。</p>
+      <div class="role-grid">
+        <div class="role">
+          <span class="num">01</span>
+          <b>上单</b><em>TOP</em>
+          <p>独自面对一条长兵线，通常是近战战士或坦克。负责单带施压、开团前排与抗压发育。</p>
+          <div class="tags"><span>战士</span><span>坦克</span></div>
+        </div>
+        <div class="role">
+          <span class="num">02</span>
+          <b>打野</b><em>JUNGLE</em>
+          <p>不占兵线，靠野区资源发育。通过游走支援各条线，是控制小龙、先锋与大龙的关键。</p>
+          <div class="tags"><span>节奏</span><span>视野</span></div>
+        </div>
+        <div class="role">
+          <span class="num">03</span>
+          <b>中单</b><em>MID</em>
+          <p>位于地图中心，支援距离最短。多为法师或刺客，负责爆发伤害与全局游走。</p>
+          <div class="tags"><span>法师</span><span>刺客</span></div>
+        </div>
+        <div class="role">
+          <span class="num">04</span>
+          <b>下路 ADC</b><em>BOTTOM</em>
+          <p>与辅助共享下路，前期脆弱、后期输出爆炸。团队的核心持续伤害来源。</p>
+          <div class="tags"><span>射手</span></div>
+        </div>
+        <div class="role">
+          <span class="num">05</span>
+          <b>辅助</b><em>SUPPORT</em>
+          <p>把资源让给 ADC，用控制、治疗与视野保护队友，是团队中最容易被低估的位置。</p>
+          <div class="tags"><span>控制</span><span>保护</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <h3 class="block-title">决定胜负的关键资源</h3>
+      <p class="block-sub">击杀与推塔只是手段，地图目标才是把优势变成胜势的支点。</p>
+      <div class="obj-grid">
+        <div class="obj"><div class="obj-icon">塔</div><div><h4>防御塔</h4><p>每条线都有防御塔，前期带镀层。推掉一血塔可获得大量金钱，也打开对方的野区。</p></div></div>
+        <div class="obj"><div class="obj-icon">龙</div><div><h4>元素亚龙</h4><p>击杀小龙获得全队永久增益：火（伤害）、山（护甲）、海（回复）、云（移速）、海克斯与炼金科技等。</p></div></div>
+        <div class="obj"><div class="obj-icon">魂</div><div><h4>龙魂与远古巨龙</h4><p>集齐四条小龙获得强力龙魂；此后刷新的远古巨龙会给出决定团战的斩杀增益。</p></div></div>
+        <div class="obj"><div class="obj-icon">先</div><div><h4>峡谷先锋</h4><p>击杀后可召唤冲撞防御塔，是打开中路、换取镀层经济的重要筹码。</p></div></div>
+        <div class="obj"><div class="obj-icon">虫</div><div><h4>虚空潮虫</h4><p>野区的中立生物，击杀后为队伍提供推塔增益，早期争夺价值极高。</p></div></div>
+        <div class="obj"><div class="obj-icon">爵</div><div><h4>纳什男爵</h4><p>俗称「大龙」。击败后获得强化小兵与增益，是后期推进高地的最强钥匙。</p></div></div>
+        <div class="obj"><div class="obj-icon">晶</div><div><h4>水晶（抑制器）</h4><p>摧毁后该路会出现超级兵，迫使对手回防，为推进创造空间。</p></div></div>
+        <div class="obj"><div class="obj-icon">堡</div><div><h4>主堡（水晶枢纽）</h4><p>摧毁对方的双塔与主堡即取得胜利。所有战术最终都指向这里。</p></div></div>
+      </div>
+      <p class="tl-note">注：野怪刷新时间与具体数值会随版本更新调整，以上为常规节奏（小龙约 5 分钟首刷、先锋约 14 分钟、大龙约 20 分钟）。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 英雄 ================= -->
+<section id="champions">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Chapter 03 · 英雄图鉴</div>
+      <h2 class="sec-title">六种职业，<em>一百七十三位英雄</em></h2>
+      <p class="sec-sub">每位英雄都有独立的技能组与定位。点击下方标签，按职业筛选你感兴趣的代表人物。</p>
+    </div>
+
+    <div class="tabs reveal" id="champTabs" role="tablist" aria-label="按职业筛选英雄">
+      <button class="tab active" data-role="all" role="tab" aria-selected="true">全部<span class="tab-count" id="countAll">36</span></button>
+      <button class="tab" data-role="fighter" role="tab" aria-selected="false">战士</button>
+      <button class="tab" data-role="mage" role="tab" aria-selected="false">法师</button>
+      <button class="tab" data-role="assassin" role="tab" aria-selected="false">刺客</button>
+      <button class="tab" data-role="marksman" role="tab" aria-selected="false">射手</button>
+      <button class="tab" data-role="tank" role="tab" aria-selected="false">坦克</button>
+      <button class="tab" data-role="support" role="tab" aria-selected="false">辅助</button>
+    </div>
+
+    <div class="champ-grid" id="champGrid"></div>
+
+    <div class="class-note reveal">
+      <b>怎么读这些职业？</b>官方把英雄分为坦克、战士、刺客、法师、射手、辅助等大类，许多英雄还兼具两种身份——例如亚索既像战士也像刺客，蕾欧娜是坦克型辅助。真正决定打法的，是技能组、装备选择与队伍需要你做的事，而不只是标签。
+    </div>
+  </div>
+</section>
+
+<!-- ================= 模式 ================= -->
+<section id="modes">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Chapter 04 · 游戏模式</div>
+      <h2 class="sec-title">不止一条峡谷</h2>
+      <p class="sec-sub">想认真上分、想随便打一局、还是想换换脑子——英雄联盟提供了不同节奏的选择。</p>
+    </div>
+    <div class="mode-grid">
+      <div class="mode reveal">
+        <div class="ring" aria-hidden="true"></div>
+        <div class="kind">经典对战</div>
+        <h4>召唤师峡谷</h4>
+        <div class="en">Summoner's Rift</div>
+        <p>最核心的 5v5 模式，分为普通对局与排位赛。完整的经济、视野与目标争夺，是理解这款游戏的地方。</p>
+      </div>
+      <div class="mode reveal">
+        <div class="ring" aria-hidden="true"></div>
+        <div class="kind">竞技排位</div>
+        <h4>排位赛</h4>
+        <div class="en">Ranked</div>
+        <p>以「铁、青铜、白银、黄金、铂金、翡翠、钻石、大师、宗师、王者」划分段位，单双排与灵活组排并行的实力证明。</p>
+      </div>
+      <div class="mode reveal">
+        <div class="ring" aria-hidden="true"></div>
+        <div class="kind">极速团战</div>
+        <h4>极地大乱斗</h4>
+        <div class="en">ARAM</div>
+        <p>在嚎哭深渊的单线地图上随机英雄开打，没有回城与野区，十几分钟一场，是练走位和团战的最佳去处。</p>
+      </div>
+      <div class="mode reveal">
+        <div class="ring" aria-hidden="true"></div>
+        <div class="kind">自走棋</div>
+        <h4>云顶之弈</h4>
+        <div class="en">Teamfight Tactics</div>
+        <p>八人对战的自走棋：购买、合成与摆放棋子，靠羁绊与运营取胜。与峡谷完全不同的思考方式。</p>
+      </div>
+      <div class="mode reveal">
+        <div class="ring" aria-hidden="true"></div>
+        <div class="kind">轮换娱乐</div>
+        <h4>斗魂竞技场</h4>
+        <div class="en">Arena</div>
+        <p>2v2v2v2 的多轮淘汰赛，可以购买强化符文把英雄堆成怪物，节奏快、娱乐性强。</p>
+      </div>
+      <div class="mode reveal">
+        <div class="ring" aria-hidden="true"></div>
+        <div class="kind">限时模式</div>
+        <h4>无限火力等</h4>
+        <div class="en">URF &amp; Rotations</div>
+        <p>无限火力、克隆大作战等限时玩法会周期性回归：冷却极短、金币飞涨，纯粹为快乐而生。</p>
+      </div>
+      <div class="mode reveal">
+        <div class="ring" aria-hidden="true"></div>
+        <div class="kind">快速上手</div>
+        <h4>快速模式</h4>
+        <div class="en">Swiftplay</div>
+        <p>为新手与短时间玩家设计的峡谷对局：选人更快、节奏更紧凑，适合下班后只想打一局的人。</p>
+      </div>
+      <div class="mode reveal">
+        <div class="ring" aria-hidden="true"></div>
+        <div class="kind">学习与练习</div>
+        <h4>新手教学 &amp; 训练</h4>
+        <div class="en">Tutorial &amp; Practice</div>
+        <p>从基础操作教学到自定义练习，可以在没有压力的环境里熟悉英雄技能与补刀手感。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 电竞 ================= -->
+<section id="esports">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Chapter 05 · 电竞赛事</div>
+      <h2 class="sec-title">从网吧到<em>体育场</em></h2>
+      <p class="sec-sub">英雄联盟电竞是全球规模最大的电子竞技体系之一：常规赛贯穿全年，国际大赛在体育场举行，决赛观众以千万计。</p>
+    </div>
+
+    <div class="esport-top reveal">
+      <div class="event">
+        <div class="badge">年度最高殿堂</div>
+        <h4>全球总决赛 Worlds</h4>
+        <p>每年秋季举行，由各赛区顶尖队伍争夺召唤师杯。2025 年在成都落幕，T1 以 3:2 击败 KT Rolster，成为史上首支三连冠队伍，也是队史第六座冠军。</p>
+      </div>
+      <div class="event">
+        <div class="badge">季中巅峰对决</div>
+        <h4>季中冠军赛 MSI</h4>
+        <p>每年年中举办，汇集各赛区春季赛的王者。2025 年在加拿大温哥华举行，Gen.G 以 3:2 战胜 T1，成功卫冕。</p>
+      </div>
+      <div class="event">
+        <div class="badge">赛区体系</div>
+        <h4>五大赛区与联赛</h4>
+        <p>LCK（韩国）、LPL（中国）、LEC（欧洲及中东）、LTA（美洲，2025 年起整合）、LCP（亚太，2025 年起整合）构成主要版图，2025 赛季起改为三段赛制。</p>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <h3 class="block-title">主要赛区一览</h3>
+      <p class="block-sub">赛区的风格差异，正是国际赛事最迷人的地方。</p>
+      <div class="leagues">
+        <div class="league"><b>LCK</b><span>韩国 · 运营与纪律的极致</span></div>
+        <div class="league"><b>LPL</b><span>中国 · 激进的团战与对抗</span></div>
+        <div class="league"><b>LEC</b><span>欧洲/中东 · 创意阵容与娱乐氛围</span></div>
+        <div class="league"><b>LTA</b><span>美洲 · 2025 年起整合南北赛区</span></div>
+        <div class="league"><b>LCP</b><span>亚太 · 2025 年起整合 PCS/VCS 等</span></div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <h3 class="block-title">全球总决赛冠军年表</h3>
+      <p class="block-sub">十五届决赛，一支支被记住的队伍。</p>
+      <div class="timeline">
+        <div class="tl-item"><span class="yr">S1</span><span class="tm">Fnatic</span><span class="dt">2011 · 瑞典</span></div>
+        <div class="tl-item"><span class="yr">S2</span><span class="tm">Taipei Assassins</span><span class="dt">2012 · 美国</span></div>
+        <div class="tl-item"><span class="yr">S3</span><span class="tm">SK Telecom T1</span><span class="dt">2013 · 美国</span></div>
+        <div class="tl-item"><span class="yr">S4</span><span class="tm">Samsung White</span><span class="dt">2014 · 韩国</span></div>
+        <div class="tl-item"><span class="yr">S5</span><span class="tm">SK Telecom T1</span><span class="dt">2015 · 欧洲</span></div>
+        <div class="tl-item"><span class="yr">S6</span><span class="tm">SK Telecom T1</span><span class="dt">2016 · 美国</span></div>
+        <div class="tl-item"><span class="yr">S7</span><span class="tm">Samsung Galaxy</span><span class="dt">2017 · 中国</span></div>
+        <div class="tl-item"><span class="yr">S8</span><span class="tm">Invictus Gaming</span><span class="dt">2018 · 韩国</span></div>
+        <div class="tl-item"><span class="yr">S9</span><span class="tm">FunPlus Phoenix</span><span class="dt">2019 · 欧洲</span></div>
+        <div class="tl-item"><span class="yr">S10</span><span class="tm">DAMWON Gaming</span><span class="dt">2020 · 中国</span></div>
+        <div class="tl-item"><span class="yr">S11</span><span class="tm">EDward Gaming</span><span class="dt">2021 · 冰岛</span></div>
+        <div class="tl-item"><span class="yr">S12</span><span class="tm">DRX</span><span class="dt">2022 · 美国</span></div>
+        <div class="tl-item"><span class="yr">S13</span><span class="tm">T1</span><span class="dt">2023 · 韩国</span></div>
+        <div class="tl-item"><span class="yr">S14</span><span class="tm">T1</span><span class="dt">2024 · 欧洲</span></div>
+        <div class="tl-item final"><span class="yr">S15</span><span class="tm">T1</span><span class="dt">2025 · 中国成都 · 三连冠</span></div>
+      </div>
+      <p class="tl-note">T1（前身 SK Telecom T1）以六座冠军位列历史第一；中单选手 Faker 也是唯一随队六度夺冠的选手。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 入门 ================= -->
+<section id="start">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Chapter 06 · 新手入门</div>
+      <h2 class="sec-title">第一次进入峡谷，<em>该做什么</em></h2>
+      <p class="sec-sub">不用一开始就懂所有东西。按这个顺序走，前几十局会顺利很多。</p>
+    </div>
+
+    <div class="steps reveal">
+      <div class="step">
+        <div class="n">01</div>
+        <h4>先选一个位置</h4>
+        <p>从操作最简单的位置开始：上单的坦克、下路的射手都相对直白。别一上来就挑战高难度刺客。</p>
+      </div>
+      <div class="step">
+        <div class="n">02</div>
+        <h4>只玩两三个英雄</h4>
+        <p>熟悉技能的距离、冷却和连招，比不断换英雄更能快速成长。把一个英雄玩到「不用想怎么放技能」。</p>
+      </div>
+      <div class="step">
+        <div class="n">03</div>
+        <h4>练补刀与视野</h4>
+        <p>每分钟的补刀数直接决定经济差距；买控制守卫、看懂小地图，是低段位最容易拉开差距的两件事。</p>
+      </div>
+      <div class="step">
+        <div class="n">04</div>
+        <h4>学会输，也学会复盘</h4>
+        <p>每局结束后想想：哪次死亡本来可以避免？哪个目标该抢没抢？这比连打十局更能进步。</p>
+      </div>
+    </div>
+
+    <div class="tips reveal">
+      <div class="tip"><b>心态</b>屏蔽喷子比说服他更快。打游戏是为了开心，不是为了赢下每一场争吵。</div>
+      <div class="tip"><b>节奏</b>前期不要为了一个人头放弃一整波兵线，经济才是长期优势。</div>
+      <div class="tip"><b>团队</b>大龙、小龙前 60 秒先去做视野，比开团时才发现黑屏重要得多。</div>
+      <div class="tip"><b>版本</b>每个版本都会调整英雄与装备强度，跟着版本走并不丢人。</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-inner">
+      <div class="foot-brand">
+        <b>英雄联盟 · 中文导览</b>
+        <p>这是一份由召唤师编写的中文入门资料，介绍游戏玩法、英雄职业与赛事体系，帮助你更快看懂这片峡谷。</p>
+      </div>
+      <div class="foot-links">
+        <a href="#about">简介</a>
+        <a href="#rift">召唤师峡谷</a>
+        <a href="#champions">英雄</a>
+        <a href="#modes">游戏模式</a>
+        <a href="#esports">电竞赛事</a>
+      </div>
+    </div>
+    <div class="copyright">
+      《英雄联盟》（League of Legends）及相关名称、角色与素材的版权归 Riot Games 所有。本站为非官方的个人学习与介绍用途页面，内容依据公开资料整理，游戏机制与赛事信息以官方最新公告为准。
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 英雄数据 ---------- */
+  var CHAMPS = [
+    /* 战士 */
+    {n:"盖伦", en:"Garen", t:"德玛西亚之力", role:"fighter", rn:"战士", d:1, desc:"最经典的新手英雄：能抗能打，旋转斩击清线极快，死后还能回血。"},
+    {n:"德莱厄斯", en:"Darius", t:"诺克萨斯之手", role:"fighter", rn:"战士", d:2, desc:"单挑之王。叠加流血后一记「断头台」收割，是上路的恐惧来源。"},
+    {n:"锐雯", en:"Riven", t:"放逐之刃", role:"fighter", rn:"战士", d:3, desc:"靠连招叠加位移与护盾的近战刺客型战士，操作上限极高。"},
+    {n:"菲奥娜", en:"Fiora", t:"无双剑姬", role:"fighter", rn:"战士", d:3, desc:"击破对手破绽造成真实伤害，1v1 单带几乎无人能挡。"},
+    {n:"亚托克斯", en:"Aatrox", t:"暗裔剑魔", role:"fighter", rn:"战士", d:3, desc:"以剑为身的暗裔战士，技能吸血与三段斩击让他在团战中越打越猛。"},
+    {n:"沃利贝尔", en:"Volibear", t:"不灭狂雷", role:"fighter", rn:"战士", d:2, desc:"弗雷尔卓德的雷霆巨熊，突进与控制兼备，是最凶猛的近战之一。"},
+
+    /* 法师 */
+    {n:"阿狸", en:"Ahri", t:"九尾妖狐", role:"mage", rn:"法师", d:2, desc:"灵动的中单法师，魅惑控场后一套爆发，位移让她极难被抓。"},
+    {n:"拉克丝", en:"Lux", t:"光辉女郎", role:"mage", rn:"法师", d:1, desc:"远程消耗与控制的代表，禁锢与光炮组合简单却极具威胁。"},
+    {n:"维克托", en:"Viktor", t:"机械先驱", role:"mage", rn:"法师", d:3, desc:"海克斯核心不断进化，后期伤害惊人，是祖安的科技天才。"},
+    {n:"辛德拉", en:"Syndra", t:"暗黑元首", role:"mage", rn:"法师", d:3, desc:"操控黑暗法球，一套连招即可秒杀脆皮，单点爆发极高。"},
+    {n:"奥莉安娜", en:"Orianna", t:"发条魔灵", role:"mage", rn:"法师", d:3, desc:"以魔偶为武器的控场法师，大招「指令：冲击波」是团战开门砖。"},
+    {n:"维迦", en:"Veigar", t:"邪恶小法师", role:"mage", rn:"法师", d:1, desc:"无限成长的法师，越拖越强，后期一发技能就能清空血条。"},
+
+    /* 刺客 */
+    {n:"劫", en:"Zed", t:"影流之主", role:"assassin", rn:"刺客", d:3, desc:"影子分身的忍者刺客，一套连招瞬间切入后排，操作感极强。"},
+    {n:"泰隆", en:"Talon", t:"刀锋之影", role:"assassin", rn:"刺客", d:2, desc:"翻墙游走的刺杀大师，前期支援速度极快，专杀落单的对手。"},
+    {n:"阿卡丽", en:"Akali", t:"离群之刺", role:"assassin", rn:"刺客", d:3, desc:"烟雾中隐身的忍者，多段位移与爆发让她在团战里如鱼得水。"},
+    {n:"卡特琳娜", en:"Katarina", t:"不祥之刃", role:"assassin", rn:"刺客", d:2, desc:"击杀刷新的位移与旋转利刃，收割残局时的团灭制造机。"},
+    {n:"卡兹克", en:"Kha'Zix", t:"虚空掠夺者", role:"assassin", rn:"刺客", d:2, desc:"进化型虚空猎手，孤立无援的目标在它面前几乎没有生还机会。"},
+    {n:"雷恩加尔", en:"Rengar", t:"傲之追猎者", role:"assassin", rn:"刺客", d:2, desc:"草丛中的猎手，大招隐身突袭，一击不成就可能被抓，风险与收益并存。"},
+
+    /* 射手 */
+    {n:"艾希", en:"Ashe", t:"寒冰射手", role:"marksman", rn:"射手", d:1, desc:"最适合新手的射手：普攻减速、全图大招开团，功能与输出兼顾。"},
+    {n:"金克丝", en:"Jinx", t:"暴走萝莉", role:"marksman", rn:"射手", d:2, desc:"击杀后进入疯狂模式，攻速与射程暴涨，是最具压迫感的后期射手。"},
+    {n:"凯特琳", en:"Caitlyn", t:"皮城女警", role:"marksman", rn:"射手", d:1, desc:"射程极长的狙击手，靠夹子与网控制距离，前期线上压制力强。"},
+    {n:"薇恩", en:"Vayne", t:"暗夜猎手", role:"marksman", rn:"射手", d:3, desc:"以真实伤害著称的单挑射手，前期脆弱，后期几乎无人能挡。"},
+    {n:"伊泽瑞尔", en:"Ezreal", role:"marksman", t:"探险家", rn:"射手", d:2, desc:"全靠技能输出的机动射手，灵活的位移让他在安全位置持续消耗。"},
+    {n:"烬", en:"Jhin", t:"戏命师", role:"marksman", rn:"射手", d:2, desc:"固定四发的艺术射手，第四发暴击与远程大招让每一下都像表演。"},
+
+    /* 坦克 */
+    {n:"奥恩", en:"Ornn", t:"山隐之焰", role:"tank", rn:"坦克", d:2, desc:"能打造装备的熔炉之神，超远程开团与坚固身板让他成为顶级前排。"},
+    {n:"茂凯", en:"Maokai", t:"扭曲树精", role:"tank", rn:"坦克", d:1, desc:"树苗与缠绕组成的开团型坦克，团战控制与续航都十分可靠。"},
+    {n:"塞恩", en:"Sion", t:"亡灵战神", role:"tank", rn:"坦克", d:2, desc:"不死不休的推塔机器，大招冲撞开到谁谁就麻烦，死后仍能战斗。"},
+    {n:"拉莫斯", en:"Rammus", t:"披甲龙龟", role:"tank", rn:"坦克", d:1, desc:"专治物理输出：滚地突进与反伤护甲，让射手打他像打自己。"},
+    {n:"蒙多", en:"Dr. Mundo", role:"tank", t:"祖安狂人", rn:"坦克", d:1, desc:"血量越少越硬的疯医，扛伤害、扔菜刀，简单粗暴的肉盾代表。"},
+    {n:"墨菲特", en:"Malphite", role:"tank", rn:"坦克", d:1, desc:"一块会开团的巨石，大招「势不可挡」撞起五人就是一场团战的开始。"},
+
+    /* 辅助 */
+    {n:"锤石", en:"Thresh", t:"魂锁典狱长", role:"support", rn:"辅助", d:3, desc:"钩子、灯笼与减速牢笼，上限极高的辅助，一个钩子就能改变团战。"},
+    {n:"娑娜", en:"Sona", t:"琴瑟仙女", role:"support", rn:"辅助", d:1, desc:"以和弦治疗与加速队友，操作简单，是新手辅助的温和选择。"},
+    {n:"布隆", en:"Braum", t:"弗雷尔卓德之心", role:"support", rn:"辅助", d:2, desc:"举盾挡下飞行道具，被动叠满即可眩晕，团队的保护墙。"},
+    {n:"娜美", en:"Nami", t:"唤潮鲛姬", role:"support", rn:"辅助", d:2, desc:"治疗、加速与巨浪控制兼备，既能保人也能开团的全能辅助。"},
+    {n:"蕾欧娜", en:"Leona", t:"曙光女神", role:"support", rn:"辅助", d:1, desc:"一身控制的坦克型辅助，抓住对手就一套连控，配合射手极为强势。"},
+    {n:"洛", en:"Rakan", t:"幻翎", role:"support", rn:"辅助", d:3, desc:"华丽的位移型辅助，一边保护一边开团，与霞的配合是峡谷名场面。"}
+  ];
+
+  var grid = document.getElementById("champGrid");
+  var tabs = document.querySelectorAll("#champTabs .tab");
+  var countAll = document.getElementById("countAll");
+
+  function diffLevel(d){
+    var labels = {1:"简单",2:"中等",3:"较难"};
+    var html = '<div class="diff">';
+    for(var i=1;i<=3;i++){ html += '<span class="'+(i<=d?'on':'')+'"></span>'; }
+    html += '<small>'+labels[d]+'</small></div>';
+    return html;
+  }
+
+  function render(role){
+    var list = CHAMPS.filter(function(c){ return role === "all" || c.role === role; });
+    var html = "";
+    list.forEach(function(c, i){
+      html += '<article class="champ" data-role="'+c.role+'" style="animation-delay:'+(i*28)+'ms">'
+            +   '<div class="champ-badge" aria-hidden="true">'+c.n.charAt(0)+'</div>'
+            +   '<div class="champ-meta">'
+            +     '<b>'+c.n+'</b>'
+            +     '<em>'+c.en+' · '+c.t+' · '+c.rn+'</em>'
+            +     '<p>'+c.desc+'</p>'
+            +     diffLevel(c.d)
+            +   '</div>'
+            + '</article>';
+    });
+    grid.innerHTML = html;
+  }
+
+  if (countAll) countAll.textContent = CHAMPS.length;
+  render("all");
+
+  tabs.forEach(function(tab){
+    tab.addEventListener("click", function(){
+      tabs.forEach(function(t){
+        t.classList.remove("active");
+        t.setAttribute("aria-selected","false");
+      });
+      tab.classList.add("active");
+      tab.setAttribute("aria-selected","true");
+      render(tab.getAttribute("data-role"));
+    });
+  });
+
+  /* ---------- 导航滚动态 ---------- */
+  var nav = document.getElementById("siteNav");
+  var toTop = document.getElementById("toTop");
+  function onScroll(){
+    var y = window.pageYOffset || document.documentElement.scrollTop;
+    if (y > 24) nav.classList.add("scrolled"); else nav.classList.remove("scrolled");
+    if (y > 600) toTop.classList.add("show"); else toTop.classList.remove("show");
+    updateActiveNav();
+  }
+
+  /* ---------- 当前区块高亮 ---------- */
+  var navLinks = document.querySelectorAll(".nav-links a");
+  var sections = document.querySelectorAll("section[id]");
+  function updateActiveNav(){
+    var pos = (window.pageYOffset || document.documentElement.scrollTop) + 140;
+    var current = "";
+    sections.forEach(function(s){
+      if (s.offsetTop <= pos) current = s.id;
+    });
+    navLinks.forEach(function(a){
+      if (a.getAttribute("href") === "#" + current) a.classList.add("active");
+      else a.classList.remove("active");
+    });
+  }
+
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+
+  /* ---------- 移动端菜单 ---------- */
+  var toggle = document.getElementById("navToggle");
+  var mobileMenu = document.getElementById("mobileMenu");
+  toggle.addEventListener("click", function(){
+    var open = mobileMenu.classList.toggle("open");
+    toggle.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  mobileMenu.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click", function(){
+      mobileMenu.classList.remove("open");
+      toggle.classList.remove("open");
+      toggle.setAttribute("aria-expanded","false");
+    });
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  toTop.addEventListener("click", function(){
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+
+  /* ---------- 滚动入场 ---------- */
+  var reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){
+          e.target.classList.add("in");
+          io.unobserve(e.target);
+        }
+      });
+    }, {threshold:.12, rootMargin:"0px 0px -40px 0px"});
+    reveals.forEach(function(el){ io.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* ---------- 平滑锚点（含旧浏览器兜底） ---------- */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener("click", function(ev){
+      var id = a.getAttribute("href");
+      if (id.length < 2) return;
+      var target = document.querySelector(id);
+      if (!target) return;
+      ev.preventDefault();
+      var top = target.getBoundingClientRect().top + window.pageYOffset - 70;
+      window.scrollTo({top: top, behavior:"smooth"});
+      if (history.replaceState) history.replaceState(null, "", id);
+    });
+  });
+})();
+</script>
+</body>
+</html>
