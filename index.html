@@ -627,65 +627,87 @@
         <div class="map-art">
           <svg viewBox="0 0 400 400" role="img" aria-label="召唤师峡谷示意图">
             <defs>
-              <linearGradient id="laneG" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#c8aa6e" stop-opacity=".85"/>
-                <stop offset="100%" stop-color="#0ac8b9" stop-opacity=".75"/>
-              </linearGradient>
               <radialGradient id="baseBlue">
-                <stop offset="0%" stop-color="#0ac8b9" stop-opacity=".5"/>
+                <stop offset="0%" stop-color="#0ac8b9" stop-opacity=".45"/>
                 <stop offset="100%" stop-color="#0ac8b9" stop-opacity="0"/>
               </radialGradient>
-              <radialGradient id="baseRed">
-                <stop offset="0%" stop-color="#c8aa6e" stop-opacity=".5"/>
+              <radialGradient id="baseGold">
+                <stop offset="0%" stop-color="#c8aa6e" stop-opacity=".45"/>
                 <stop offset="100%" stop-color="#c8aa6e" stop-opacity="0"/>
               </radialGradient>
+              <filter id="laneGlow" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="3" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
             </defs>
-            <rect x="14" y="14" width="372" height="372" rx="18" fill="none" stroke="rgba(200,170,110,.28)" stroke-width="1.2"/>
+
+            <!-- 外框 -->
+            <rect x="14" y="14" width="372" height="372" rx="18" fill="none" stroke="rgba(200,170,110,.26)" stroke-width="1.2"/>
             <rect x="26" y="26" width="348" height="348" rx="14" fill="none" stroke="rgba(200,170,110,.1)" stroke-width="1" stroke-dasharray="3 6"/>
-            <!-- 河道 -->
-            <path d="M30 370 C120 300 280 100 370 30" stroke="rgba(10,140,160,.28)" stroke-width="26" fill="none" stroke-linecap="round"/>
-            <path d="M30 370 C120 300 280 100 370 30" stroke="rgba(10,200,185,.18)" stroke-width="2" fill="none"/>
-            <!-- 三线 -->
-            <path d="M60 340 L60 60" stroke="url(#laneG)" stroke-width="7" fill="none" stroke-linecap="round"/>
-            <path d="M60 340 L340 340" stroke="url(#laneG)" stroke-width="7" fill="none" stroke-linecap="round"/>
-            <path d="M60 340 L340 60" stroke="url(#laneG)" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="1 0"/>
-            <path d="M340 60 L340 340" stroke="url(#laneG)" stroke-width="7" fill="none" stroke-linecap="round" opacity=".0"/>
+
+            <!-- 河道（对角线） -->
+            <path d="M34 64 L366 336" stroke="rgba(10,150,170,.16)" stroke-width="30" fill="none" stroke-linecap="round"/>
+            <path d="M34 64 L366 336" stroke="rgba(10,200,185,.22)" stroke-width="1.4" fill="none"/>
+
+            <!-- 三条兵线 -->
+            <g filter="url(#laneGlow)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M70 330 L70 70 L330 70" stroke="rgba(200,170,110,.85)" stroke-width="6"/>
+              <path d="M70 330 L330 330 L330 70" stroke="rgba(200,170,110,.85)" stroke-width="6"/>
+              <path d="M70 330 L330 70" stroke="rgba(240,230,210,.92)" stroke-width="6"/>
+            </g>
+
             <!-- 两座基地 -->
-            <circle cx="62" cy="338" r="34" fill="url(#baseBlue)"/>
-            <circle cx="62" cy="338" r="13" fill="none" stroke="#0ac8b9" stroke-width="2"/>
-            <circle cx="62" cy="338" r="4" fill="#0ac8b9"/>
-            <circle cx="338" cy="62" r="34" fill="url(#baseRed)"/>
-            <circle cx="338" cy="62" r="13" fill="none" stroke="#c8aa6e" stroke-width="2"/>
-            <circle cx="338" cy="62" r="4" fill="#c8aa6e"/>
+            <circle cx="70" cy="330" r="36" fill="url(#baseBlue)"/>
+            <circle cx="70" cy="330" r="14" fill="none" stroke="#0ac8b9" stroke-width="2"/>
+            <circle cx="70" cy="330" r="4.5" fill="#0ac8b9"/>
+            <circle cx="330" cy="70" r="36" fill="url(#baseGold)"/>
+            <circle cx="330" cy="70" r="14" fill="none" stroke="#c8aa6e" stroke-width="2"/>
+            <circle cx="330" cy="70" r="4.5" fill="#c8aa6e"/>
+
             <!-- 防御塔 -->
-            <g fill="#c8aa6e" opacity=".9">
-              <rect x="54" y="250" width="8" height="8" transform="rotate(45 58 254)"/>
-              <rect x="150" y="334" width="8" height="8" transform="rotate(45 154 338)"/>
-              <rect x="110" y="282" width="8" height="8" transform="rotate(45 114 286)" fill="#0ac8b9"/>
+            <g fill="#c8aa6e" opacity=".95">
+              <rect x="66" y="236" width="8" height="8" transform="rotate(45 70 240)"/>
+              <rect x="66" y="156" width="8" height="8" transform="rotate(45 70 160)"/>
+              <rect x="156" y="66" width="8" height="8" transform="rotate(45 160 70)"/>
+              <rect x="236" y="66" width="8" height="8" transform="rotate(45 240 70)"/>
+              <rect x="156" y="326" width="8" height="8" transform="rotate(45 160 330)"/>
+              <rect x="236" y="326" width="8" height="8" transform="rotate(45 240 330)"/>
+              <rect x="326" y="236" width="8" height="8" transform="rotate(45 330 240)"/>
+              <rect x="326" y="156" width="8" height="8" transform="rotate(45 330 160)"/>
             </g>
-            <g fill="#c8aa6e" opacity=".9">
-              <rect x="254" y="54" width="8" height="8" transform="rotate(45 258 58)"/>
-              <rect x="334" y="150" width="8" height="8" transform="rotate(45 338 154)"/>
-              <rect x="282" y="110" width="8" height="8" transform="rotate(45 286 114)"/>
+            <g fill="#f0e6d2" opacity=".8">
+              <rect x="136" y="256" width="7" height="7" transform="rotate(45 140 260)"/>
+              <rect x="256" y="136" width="7" height="7" transform="rotate(45 260 140)"/>
             </g>
+
             <!-- 大龙 / 小龙 -->
-            <ellipse cx="205" cy="176" rx="15" ry="10" fill="rgba(200,170,110,.22)" stroke="#c8aa6e" stroke-width="1.2"/>
-            <text x="205" y="180" text-anchor="middle" font-size="9" fill="#f0e6d2" font-family="serif">BARON</text>
-            <ellipse cx="176" cy="205" rx="13" ry="9" fill="rgba(10,200,185,.18)" stroke="#0ac8b9" stroke-width="1.2"/>
-            <text x="176" y="209" text-anchor="middle" font-size="8" fill="#9fe6e0" font-family="serif">DRAGON</text>
+            <ellipse cx="163" cy="140" rx="17" ry="11" fill="rgba(200,170,110,.18)" stroke="#c8aa6e" stroke-width="1.2"/>
+            <text x="163" y="143.5" text-anchor="middle" font-size="8.5" fill="#f0e6d2" font-family="serif" letter-spacing="1">BARON</text>
+            <ellipse cx="243" cy="258" rx="17" ry="11" fill="rgba(10,200,185,.16)" stroke="#0ac8b9" stroke-width="1.2"/>
+            <text x="243" y="261.5" text-anchor="middle" font-size="8.5" fill="#9fe6e0" font-family="serif" letter-spacing="1">DRAGON</text>
+
             <!-- 文字标注 -->
-            <text x="42" y="205" font-size="10" fill="#c8aa6e" font-family="serif" transform="rotate(-90 42 205)">上路 TOP</text>
-            <text x="200" y="368" font-size="10" fill="#c8aa6e" font-family="serif" text-anchor="middle">下路 BOT</text>
-            <text x="200" y="30" font-size="10" fill="#0ac8b9" font-family="serif" text-anchor="middle">中路 MID</text>
-            <text x="196" y="278" font-size="10" fill="#8a97a8" font-family="sans-serif" text-anchor="middle">野区 JUNGLE</text>
-            <text x="196" y="296" font-size="8" fill="#63707f" font-family="sans-serif" text-anchor="middle">河道 / 视野争夺</text>
+            <text x="50" y="200" font-size="10" fill="#c8aa6e" font-family="serif" text-anchor="middle" transform="rotate(-90 50 200)" letter-spacing="2">上路 TOP</text>
+            <text x="200" y="360" font-size="10" fill="#c8aa6e" font-family="serif" text-anchor="middle" letter-spacing="2">下路 BOT</text>
+            <text x="200" y="214" font-size="10" fill="#f0e6d2" font-family="serif" text-anchor="middle" transform="rotate(-45 200 214)" letter-spacing="2">中路 MID</text>
+            <text x="140" y="118" font-size="9" fill="#8a97a8" font-family="sans-serif" text-anchor="middle" letter-spacing="1">野区</text>
+            <text x="262" y="292" font-size="9" fill="#8a97a8" font-family="sans-serif" text-anchor="middle" letter-spacing="1">野区</text>
+            <text x="308" y="300" font-size="8" fill="#5f7f86" font-family="sans-serif" text-anchor="middle" transform="rotate(39 308 300)" letter-spacing="1">河道</text>
+
+            <!-- 四角装饰 -->
+            <g stroke="rgba(200,170,110,.5)" stroke-width="1.2" fill="none">
+              <path d="M26 52 L26 26 L52 26"/>
+              <path d="M374 52 L374 26 L348 26"/>
+              <path d="M26 348 L26 374 L52 374"/>
+              <path d="M374 348 L374 374 L348 374"/>
+            </g>
           </svg>
         </div>
         <div class="map-caption">示意图：三条兵线、两片野区与中央河道</div>
       </div>
       <div class="map-text">
         <h3>对称的战场，不对称的分工</h3>
-        <p>地图由左上与右下两座基地构成，之间是<b>上、中、下三条兵线</b>，以及被兵线围出来的两片野区。中央的河道把小地图斜切成两半，也是双方视野与资源争夺的主战场。</p>
+        <p>地图由左下与右上两座基地构成，之间是<b>上、中、下三条兵线</b>，以及被兵线围出来的两片野区。中央的河道把小地图斜切成两半，也是双方视野与资源争夺的主战场。</p>
         <p>每隔约 30 秒，双方基地会各派出一波小兵沿兵线前进。小兵是经验与金钱的主要来源，击杀敌方小兵（补刀）是每位线上玩家的基本功。</p>
         <div class="map-points">
           <div class="map-point"><i></i><span><b>视野</b>：控制守卫（眼位）决定你能看见什么，也决定对手能不能偷袭。</span></div>
